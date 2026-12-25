@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Noel &amp; Co. — Stamp Trail: The Midnight Christmas Journey</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-shell">
+
+    <!-- GLOBAL AUDIO TOGGLE (Always accessible) -->
+    <button id="btn-audio" class="icon-btn" type="button" aria-label="Toggle Sound" aria-pressed="true" title="Toggle Sound">
+      <svg class="icon-svg" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M2 6h3l4-3v10l-4-3H2V6zm9-1.5c1.2 1 1.8 2.2 1.8 3.5s-.6 2.5-1.8 3.5l-.9-1.1c.8-.7 1.2-1.5 1.2-2.4s-.4-1.7-1.2-2.4l.9-1.1z" fill="currentColor" />
+      </svg>
+    </button>
+
+    <!-- =========================================================
+         SHARED TOP HUD (Shown on Village Map, Mini-Games, Finale)
+         ========================================================= -->
+    <header id="top-hud" class="hud hidden" aria-label="Game Status">
+      <div class="hud-brand-banner">
+        <div class="hud-brand-title">NOEL &amp; CO. — STAMP TRAIL</div>
+        <div id="hud-subtitle" class="hud-brand-subtitle">THE VILLAGE MAP</div>
+      </div>
+
+      <div class="hud-stamps-panel" aria-label="Collected Stamps">
+        <span class="stamps-label">STAMPS:</span>
+        <div id="stamp-holder" class="stamp-holder">
+          <div class="stamp-slot" data-index="0" data-letter="M" aria-label="Stamp 1: M">
+            <span class="stamp-num">1</span>
+            <span class="stamp-char">M</span>
+            <span class="stamp-seal" aria-hidden="true"></span>
+          </div>
+          <div class="stamp-slot" data-index="1" data-letter="E" aria-label="Stamp 2: E">
+            <span class="stamp-num">2</span>
+            <span class="stamp-char">E</span>
+            <span class="stamp-seal" aria-hidden="true"></span>
+          </div>
+          <div class="stamp-slot" data-index="2" data-letter="R" aria-label="Stamp 3: R">
+            <span class="stamp-num">3</span>
+            <span class="stamp-char">R</span>
+            <span class="stamp-seal" aria-hidden="true"></span>
+          </div>
+          <div class="stamp-slot" data-index="3" data-letter="R" aria-label="Stamp 4: R">
+            <span class="stamp-num">4</span>
+            <span class="stamp-char">R</span>
+            <span class="stamp-seal" aria-hidden="true"></span>
+          </div>
+          <div class="stamp-slot" data-index="4" data-letter="Y" aria-label="Stamp 5: Y">
+            <span class="stamp-num">5</span>
+            <span class="stamp-char">Y</span>
+            <span class="stamp-seal" aria-hidden="true"></span>
+          </div>
+        </div>
+        <span id="stamp-count" class="stamp-count">— 0/5</span>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         SCREEN 1: TITLE / VILLAGE ENTRANCE
+         ========================================================= -->
+    <section id="screen-title" class="screen active" aria-label="Title Screen">
+      <canvas id="title-canvas" class="bg-canvas" width="960" height="540"></canvas>
+
+      <div class="title-overlay">
+        <div class="title-signboard">
+          <!-- Code-drawn Brand Logo (Noel & Co. Pixel Stamp Emblem) -->
+          <div class="brand-stamp-emblem" aria-hidden="true">
+            <svg viewBox="0 0 36 40" class="stamp-svg">
+              <rect x="2" y="2" width="32" height="36" fill="#F7F1E8" stroke="#B68A48" stroke-width="2" stroke-dasharray="3 2" />
+              <rect x="6" y="6" width="24" height="28" fill="#1B2A4A" />
+              <polygon points="18,9 11,19 14,19 9,27 27,27 22,19 25,19" fill="#2F7D4A" />
+              <rect x="16" y="27" width="4" height="5" fill="#6E4427" />
+              <rect x="17" y="8" width="2" height="2" fill="#FFD166" />
+              <rect x="15" y="16" width="2" height="2" fill="#D9383A" />
+              <rect x="20" y="21" width="2" height="2" fill="#FFD166" />
+              <rect x="14" y="23" width="2" height="2" fill="#D9383A" />
+            </svg>
+          </div>
+
+          <div class="title-brand-bar">
+            <span class="flake" aria-hidden="true">❄</span>
+            <span class="brand-name">NOEL &amp; CO.</span>
+            <span class="flake" aria-hidden="true">❄</span>
+          </div>
+
+          <h1 class="game-main-title">STAMP TRAIL</h1>
+
+          <div class="title-sub-bar">
+            <span class="flake" aria-hidden="true">❄</span>
+            <span>The Midnight Christmas Journey</span>
+            <span class="flake" aria-hidden="true">❄</span>
+          </div>
+        </div>
+
+        <p class="title-tagline">
+          <span class="tagline-line" aria-hidden="true"></span>
+          Five Stamps. One Magical Christmas.
+          <span class="tagline-line" aria-hidden="true"></span>
+        </p>
+
+        <div class="title-actions">
+          <button id="btn-start" class="pixel-btn btn-primary btn-lg" type="button">
+            ✦ START JOURNEY ✦
+          </button>
+          <div class="title-secondary-actions">
+            <button id="btn-howto" class="pixel-btn btn-secondary" type="button">
+              📖 HOW TO PLAY
+            </button>
+            <button id="btn-leaderboard" class="pixel-btn btn-secondary" type="button">
+              🏆 LEADERBOARD
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 2: INTERACTIVE VILLAGE MAP
+         ========================================================= -->
+    <section id="screen-map" class="screen hidden" aria-label="The Village Map">
+      <canvas id="map-canvas" class="bg-canvas" width="960" height="540"></canvas>
+
+      <!-- Interactive Building Hotspots positioned over the canvas -->
+      <div id="map-nodes" class="map-nodes">
+        <button class="map-node unlocked current" id="node-1" data-level="1" type="button">
+          <span class="node-label">1 • FESTIVE BAKERY</span>
+          <span class="node-badge">PLAY</span>
+        </button>
+
+        <button class="map-node locked" id="node-2" data-level="2" type="button">
+          <span class="node-label">2 • TOY WORKSHOP</span>
+          <span class="node-badge">🔒</span>
+        </button>
+
+        <button class="map-node locked" id="node-3" data-level="3" type="button">
+          <span class="node-label">3 • SNOWY POST OFFICE</span>
+          <span class="node-badge">🔒</span>
+        </button>
+
+        <button class="map-node locked" id="node-4" data-level="4" type="button">
+          <span class="node-label">4 • CAROL BELL TOWER</span>
+          <span class="node-badge">🔒</span>
+        </button>
+
+        <button class="map-node locked" id="node-5" data-level="5" type="button">
+          <span class="node-label">5 • WINTER LODGE</span>
+          <span class="node-badge">🔒</span>
+        </button>
+
+        <button class="map-node map-node-tree locked" id="node-finale" data-level="finale" type="button">
+          <span class="node-label">✦ GRAND CHRISTMAS TREE ✦</span>
+          <span class="node-prize-tag">FINAL PRIZE (REQUIRES 5 STAMPS)</span>
+        </button>
+      </div>
+
+      <footer class="bottom-bar">
+        <button id="btn-back-title" class="pixel-btn btn-nav" type="button">← TITLE SCREEN</button>
+        <p id="map-footer-msg" class="footer-msg">★ COMPLETE EACH MINI-LEVEL TO COLLECT ALL 5 STAMPS ★</p>
+      </footer>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 3: MINI-GAMES CONTAINER
+         ========================================================= -->
+    <section id="screen-game" class="screen hidden" aria-label="Mini-Game Stage">
+
+      <!-- Shared Mini-Game Status Pill -->
+      <div id="game-subhud" class="game-subhud">
+        <span id="game-stat-primary" class="subhud-stat">SCORE: 0 / 10</span>
+        <span class="subhud-divider" aria-hidden="true">|</span>
+        <span id="game-stat-secondary" class="subhud-stat">TIME: 0:30</span>
+        <button id="btn-pause" class="pixel-btn btn-mini" type="button" aria-label="Pause Game">❚❚</button>
+      </div>
+
+      <!-- LEVEL 1: FESTIVE BAKERY (Treat Catch -> Stamp M) -->
+      <div id="game-1" class="minigame-view hidden" data-level="1">
+        <canvas id="bakery-canvas" class="game-canvas" width="960" height="540"></canvas>
+        <div class="bakery-controls">
+          <button id="btn-bakery-left" class="pixel-btn btn-control" type="button">◀ MOVE LEFT</button>
+          <button id="btn-bakery-right" class="pixel-btn btn-control" type="button">MOVE RIGHT ▶</button>
+        </div>
+      </div>
+
+      <!-- LEVEL 2: TOY WORKSHOP (Toy Pair Match -> Stamp E) -->
+      <div id="game-2" class="minigame-view hidden" data-level="2">
+        <canvas id="workshop-canvas" class="bg-canvas" width="960" height="540"></canvas>
+        <div class="workshop-stage">
+          <div id="memory-grid" class="memory-grid" role="grid" aria-label="Toy Matching Cards">
+            <!-- 12 cards generated dynamically by script.js -->
+          </div>
+          <div class="stage-callout">TAP CARDS TO FIND MATCHING TOYS!</div>
+        </div>
+      </div>
+
+      <!-- LEVEL 3: SNOWY POST OFFICE (Express Letter Sorter -> Stamp R) -->
+      <div id="game-3" class="minigame-view hidden" data-level="3">
+        <canvas id="post-canvas" class="game-canvas" width="960" height="540"></canvas>
+        <div class="post-overlay">
+          <div id="post-callout" class="stage-callout">✦ SORT THE WAX SEALS! ✦</div>
+          <div class="post-actions">
+            <button id="btn-sort-gold" class="pixel-btn btn-gold-mail" type="button">◀ GOLD MAIL</button>
+            <button id="btn-sort-burgundy" class="pixel-btn btn-burgundy-mail" type="button">BURGUNDY MAIL ▶</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEVEL 4: CAROL BELL TOWER (Midnight Chime -> Stamp R) -->
+      <div id="game-4" class="minigame-view hidden" data-level="4">
+        <canvas id="tower-canvas" class="bg-canvas" width="960" height="540"></canvas>
+        <div class="tower-stage">
+          <div id="bell-status" class="stage-callout">★ WATCH &amp; LISTEN TO THE CHIME! ★</div>
+          <div id="bell-row" class="bell-row">
+            <button class="bell-btn bell-a" data-bell="0" type="button" aria-label="Bell A">
+              <span class="bell-ribbon"></span>
+              <span class="bell-body"></span>
+              <span class="bell-key">A</span>
+            </button>
+            <button class="bell-btn bell-b" data-bell="1" type="button" aria-label="Bell B">
+              <span class="bell-ribbon"></span>
+              <span class="bell-body"></span>
+              <span class="bell-key">B</span>
+            </button>
+            <button class="bell-btn bell-c" data-bell="2" type="button" aria-label="Bell C">
+              <span class="bell-ribbon"></span>
+              <span class="bell-body"></span>
+              <span class="bell-key">C</span>
+            </button>
+            <button class="bell-btn bell-d" data-bell="3" type="button" aria-label="Bell D">
+              <span class="bell-ribbon"></span>
+              <span class="bell-body"></span>
+              <span class="bell-key">D</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEVEL 5: WINTER LODGE (Gift Ribbon Timing -> Stamp Y) -->
+      <div id="game-5" class="minigame-view hidden" data-level="5">
+        <canvas id="lodge-canvas" class="game-canvas" width="960" height="540"></canvas>
+        <div class="lodge-overlay">
+          <div id="lodge-callout" class="stage-callout">★ HIT THE GOLDEN ZONE! ★</div>
+          <div class="timing-meter-wrap">
+            <span class="meter-label">SLOW</span>
+            <div id="timing-track" class="timing-track">
+              <div id="timing-zone" class="timing-zone">GOLDEN TARGET ZONE</div>
+              <div id="timing-pointer" class="timing-pointer" aria-hidden="true">▲</div>
+            </div>
+            <span class="meter-label">FAST</span>
+          </div>
+          <button id="btn-tie-ribbon" class="pixel-btn btn-primary" type="button">✦ TIE RIBBON ✦</button>
+        </div>
+      </div>
+
+      <!-- Shared Mini-Game Bottom Bar -->
+      <footer class="bottom-bar">
+        <button id="btn-back-map" class="pixel-btn btn-nav" type="button">← MAP</button>
+        <p id="game-hint" class="footer-msg">EARN YOUR STAMP!</p>
+      </footer>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 4: GRAND CHRISTMAS TREE FINALE (3-Stage Animation)
+         ========================================================= -->
+    <section id="screen-finale" class="screen hidden" aria-label="Grand Christmas Tree Finale">
+      <canvas id="finale-canvas" class="bg-canvas" width="960" height="540"></canvas>
+
+      <!-- Stage 1 & 2: Popping M-E-R-R-Y Stamps & Cursive Italic Wish -->
+      <div id="finale-anim-layer" class="finale-anim-layer">
+        <div id="finale-merry-row" class="finale-merry-row" aria-label="MERRY">
+          <div class="flying-stamp" data-index="0">M</div>
+          <div class="flying-stamp" data-index="1">E</div>
+          <div class="flying-stamp" data-index="2">R</div>
+          <div class="flying-stamp" data-index="3">R</div>
+          <div class="flying-stamp" data-index="4">Y</div>
+        </div>
+        <div id="finale-wish" class="finale-wish" aria-live="polite">
+          <em>Merry Christmas!</em>
+        </div>
+      </div>
+
+      <!-- Stage 3: Prize Popping Out of the Gift Box -->
+      <div id="finale-prize-card" class="finale-prize-card hidden" role="dialog" aria-label="Grand Prize Unlocked">
+        <div class="prize-header">✦ GRAND PRIZE UNLOCKED ✦</div>
+        <p class="prize-subtitle">You completed the Noel &amp; Co. Stamp Trail!</p>
+
+        <div class="voucher-box">
+          <div class="voucher-brand">NOEL &amp; CO. HOLIDAY VIP REWARD</div>
+          <div class="voucher-code">CODE: <strong id="promo-code-text">MERRY25</strong> ✂</div>
+          <div class="voucher-desc">25% OFF &amp; FREE HOLIDAY GIFT</div>
+        </div>
+
+        <div class="prize-actions">
+          <button id="btn-copy-code" class="pixel-btn btn-secondary" type="button">📋 COPY CODE</button>
+          <button id="btn-play-again" class="pixel-btn btn-primary" type="button">↻ PLAY AGAIN</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MODALS & TOAST OVERLAYS
+         ========================================================= -->
+
+    <!-- How To Play Modal -->
+    <div id="modal-howto" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="howto-title">
+      <div class="modal-panel">
+        <h2 id="howto-title" class="modal-title">✦ HOW TO PLAY ✦</h2>
+        <ol class="howto-list">
+          <li>Follow the glowing cobblestone path through 5 cozy Noel &amp; Co. village workshops.</li>
+          <li>Beat each mini-game to earn its golden stamp letter: <strong>M • E • R • R • Y</strong>.</li>
+          <li>Each stamp lights up the trail to the next unlocked building.</li>
+          <li>Collect all 5 stamps to unlock the <strong>Grand Christmas Tree</strong> and reveal your VIP Holiday Prize!</li>
+        </ol>
+        <div class="modal-actions">
+          <button id="btn-close-howto" class="pixel-btn btn-primary" type="button">GOT IT!</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Leaderboard Modal -->
+    <div id="modal-leaderboard" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+      <div class="modal-panel">
+        <h2 id="lb-title" class="modal-title">🏆 VILLAGE LEADERBOARD</h2>
+        <p class="modal-sub">Fastest Midnight Journeys (Saved Locally)</p>
+        <ol id="leaderboard-list" class="leaderboard-list">
+          <!-- Populated by script.js -->
+        </ol>
+        <div class="modal-actions">
+          <button id="btn-close-lb" class="pixel-btn btn-primary" type="button">CLOSE</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pause Modal -->
+    <div id="modal-pause" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="modal-panel">
+        <h2 id="pause-title" class="modal-title">❚❚ PAUSED</h2>
+        <div class="modal-actions-stack">
+          <button id="btn-resume" class="pixel-btn btn-primary" type="button">▶ RESUME</button>
+          <button id="btn-restart-level" class="pixel-btn btn-secondary" type="button">↻ RESTART LEVEL</button>
+          <button id="btn-pause-map" class="pixel-btn btn-nav" type="button">← BACK TO MAP</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level Result Modal (Win / Retry) -->
+    <div id="modal-result" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
+      <div class="modal-panel">
+        <h2 id="result-title" class="modal-title">✦ STAMP EARNED! ✦</h2>
+        <div id="result-stamp-badge" class="result-stamp-badge" aria-hidden="true">M</div>
+        <p id="result-message" class="modal-sub">You unlocked the next path on the village map!</p>
+        <div class="modal-actions">
+          <button id="btn-result-action" class="pixel-btn btn-primary" type="button">CONTINUE TO MAP</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
