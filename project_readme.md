@@ -5,7 +5,6 @@ A retro pixel-art holiday brand campaign web game built with **plain HTML, CSS, 
 Explore a cozy midnight Christmas village, complete five festive mini-games to collect the **M • E • R • R • Y** stamps, light up the cobblestone trail step by step, and unlock the Grand Christmas Tree finale to claim your VIP holiday reward.
 
 ---
-
 ## Brand & Visual Theme
 
 * **Made-Up Brand:** **Noel & Co.** (featuring a code-drawn SVG pixel-stamp emblem)
